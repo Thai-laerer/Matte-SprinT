@@ -5,31 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Matte‑sprint</title>
   <style>
-    :root{
-      --bg:#0b1220; --panel:#111827; --muted:#334155; --text:#e5e7eb; --brand:#06b6d4; --accent:#22c55e; --warn:#f59e0b; --err:#ef4444; --btn:#1f2937; --btnHover:#374151;
-    }
+    :root{ --bg:#0b1220; --panel:#111827; --muted:#334155; --text:#e5e7eb; --brand:#06b6d4; --accent:#22c55e; --warn:#f59e0b; --err:#ef4444; --btn:#1f2937; --btnHover:#374151; }
     *{box-sizing:border-box}
-    html,body{height:100%}
     body{margin:0; background:linear-gradient(160deg,var(--bg),#111827); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji"; min-height:100vh; display:flex; align-items:flex-start; justify-content:center; overflow-y:auto}
     .app{width:min(1000px,100%); padding:16px}
     .card{background:rgba(17,24,39,0.88); border:1px solid rgba(255,255,255,0.06); border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.35); overflow:hidden; margin-top:12px}
     header{padding:18px 20px; display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg, rgba(6,182,212,0.12), rgba(34,197,94,0.12))}
-    .title{font-weight:800; letter-spacing:0.3px}
-    .title span{color:var(--brand)}
+    .title{font-weight:800; letter-spacing:0.3px}.title span{color:var(--brand)}
     .content{padding:22px}
     .grid{display:grid; gap:12px}
-    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
-    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)} .grid.cols-3{grid-template-columns:repeat(3,1fr)}
     @media (max-width:640px){ .grid.cols-2,.grid.cols-3{grid-template-columns:1fr} }
     .btn{background:var(--btn); border:1px solid rgba(255,255,255,0.08); color:var(--text); padding:14px 16px; border-radius:12px; cursor:pointer; font-size:16px; font-weight:600; text-align:center; transition:transform .06s ease, background .15s ease; user-select:none}
-    .btn:active{transform:scale(0.98)} .btn:hover{background:var(--btnHover)} .btn.primary{background:linear-gradient(180deg, #0891b2, #0e7490); border-color:rgba(0,0,0,0.2)} .btn.success{background:linear-gradient(180deg,#16a34a,#15803d)} .btn.warn{background:linear-gradient(180deg,#f59e0b,#b45309)} .btn.ghost{background:transparent; border:1px dashed rgba(255,255,255,0.2)} .btn.small{padding:10px 12px; font-size:14px}
+    .btn:active{transform:scale(0.98)} .btn:hover{background:var(--btnHover)} .btn.primary{background:linear-gradient(180deg, #0891b2, #0e7490)} .btn.success{background:linear-gradient(180deg,#16a34a,#15803d)} .btn.warn{background:linear-gradient(180deg,#f59e0b,#b45309)} .btn.ghost{background:transparent; border:1px dashed rgba(255,255,255,0.2)} .btn.small{padding:10px 12px; font-size:14px}
     .row{display:flex; gap:10px; flex-wrap:wrap}
     .spacer{height:10px}
     .pill{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px; font-size:14px; background:rgba(255,255,255,0.06)}
     .timer{font-variant-numeric:tabular-nums; font-weight:800; letter-spacing:1px}
     .question{display:flex; align-items:center; justify-content:center; font-size:42px; font-weight:800; background:rgba(255,255,255,0.04); border-radius:12px; padding:24px; min-height:96px; text-align:center}
-    .answers{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
-    .answers.four{grid-template-columns:repeat(4,1fr)} .answers.four .answer{padding:12px; font-size:18px}
+    .answers{display:grid; grid-template-columns:repeat(3,1fr); gap:12px} .answers.four{grid-template-columns:repeat(4,1fr)} .answers.four .answer{padding:12px; font-size:18px}
     @media (max-width:640px){ .answers{grid-template-columns:1fr} .answers.four{grid-template-columns:1fr 1fr} }
     .answer{padding:16px; border-radius:12px; background:rgba(255,255,255,0.06); text-align:center; font-size:20px; font-weight:700; cursor:pointer; border:1px solid transparent}
     .answer.correct{background:rgba(34,197,94,0.15); border-color:rgba(34,197,94,0.6)} .answer.wrong{background:rgba(239,68,68,0.15); border-color:rgba(239,68,68,0.6)}
@@ -61,76 +55,91 @@
 
       <div class="content" id="screen-start">
         <h2>Velg tema</h2>
-        <div class="grid cols-3">
+        <div class="grid cols-2">
           <button class="btn" data-topic="mul">Multiplikasjon</button>
           <button class="btn" data-topic="eqn">Likninger (énstegs likninger)</button>
+        </div>
+        <div class="spacer"></div>
+        <div class="grid cols-2">
           <button class="btn" data-topic="alg">Algebra (regning med bokstaver)</button>
+          <button class="btn" data-topic="ord">Regnerekkefølge</button>
         </div>
 
         <div class="spacer"></div>
         <div class="row">
           <button class="btn ghost small" id="open-profile">Profil</button>
+          <button class="btn ghost small" id="open-tables">Øv på gangetabellen</button>
         </div>
 
         <div class="spacer"></div>
         <div id="pb-line" class="muted hidden"></div>
 
         <div class="spacer"></div>
-        <div class="hint">Tastatursnarveier i økten: <span class="kbd">1</span>/<span class="kbd">2</span>/<span class="kbd">3</span>/<span class="kbd">4</span> for svar, <span class="kbd">Enter</span> for å sende inn. Skriv algebraiske svar som <span class="kbd">5a</span> eller <span class="kbd">-a</span>.</div>
+        <div class="hint">Skriv algebra som <span class="kbd">5a</span> eller <span class="kbd">a2</span> (viser som a²). Snarveier: <span class="kbd">1</span>-<span class="kbd">4</span>, <span class="kbd">Enter</span>.</div>
+      </div>
+
+      <div class="content hidden" id="screen-tables">
+        <h2>Øv på gangetabellen</h2>
+        <div class="muted">Velg tabell (0–10). Du får 10 oppgaver i tilfeldig rekkefølge.</div>
+        <div class="spacer"></div>
+        <div class="grid cols-3" id="tables-buttons"></div>
+        <div class="spacer"></div>
+        <button class="btn ghost" id="back-from-tables">Tilbake</button>
       </div>
 
       <div class="content hidden" id="screen-setup">
         <h2 id="setup-title">Oppsett</h2>
-
         <div id="op-section" class="spacer"></div>
         <div class="grid cols-2" id="op-buttons"></div>
-
         <div class="sep"></div>
-
         <h3>Varighet</h3>
         <div class="row" id="time-buttons">
           <button class="btn small" data-time="30">30s</button>
           <button class="btn small" data-time="60">60s</button>
           <button class="btn small" data-time="90">90s</button>
         </div>
-
         <div class="sep"></div>
-
         <h3>Svarmodus</h3>
         <div class="row" id="mode-buttons">
           <button class="btn small" data-mode="mcq">Flervalg</button>
           <button class="btn small" data-mode="input">Skriv selv</button>
           <button class="btn small" data-mode="mixed">Mikset</button>
         </div>
-
         <div class="sep"></div>
-
         <h3>Antall alternativer (MCQ)</h3>
         <div class="row" id="choices-buttons">
           <button class="btn small" data-n="3">3</button>
           <button class="btn small" data-n="4">4</button>
         </div>
-
         <div id="eqn-range-section" class="hidden">
           <div class="sep"></div>
           <h3>Tallområde (likninger)</h3>
           <div class="row" id="eqn-range-buttons">
             <button class="btn small" data-max="20">0–20</button>
+            <button class="btn small" data-max="50">0–50</button>
             <button class="btn small" data-max="100">0–100</button>
           </div>
-          <div class="muted" id="eqn-note" style="margin-top:6px"></div>
+          <div class="muted" id="eqn-note" style="margin-top:6px">Gjelder også Legendarisk.</div>
         </div>
-
         <div id="alg-range-section" class="hidden">
           <div class="sep"></div>
-          <h3>Tallområde (algebra – bokstaver)</h3>
+          <h3>Tallområde (algebra – koeffisienter)</h3>
           <div class="row" id="alg-range-buttons">
             <button class="btn small" data-max="20">0–20</button>
+            <button class="btn small" data-max="50">0–50</button>
             <button class="btn small" data-max="100">0–100</button>
           </div>
-          <div class="muted" id="alg-note" style="margin-top:6px"></div>
+          <div class="muted" id="alg-note" style="margin-top:6px">Gjelder også Legendarisk.</div>
         </div>
-
+        <div id="ord-range-section" class="hidden">
+          <div class="sep"></div>
+          <h3>Tallområde (regnerekkefølge)</h3>
+          <div class="row" id="ord-range-buttons">
+            <button class="btn small" data-max="20">0–20</button>
+            <button class="btn small" data-max="50">0–50</button>
+            <button class="btn small" data-max="100">0–100</button>
+          </div>
+        </div>
         <div class="spacer"></div>
         <div class="row">
           <button class="btn primary" id="start-run">Start</button>
@@ -147,7 +156,7 @@
         <div class="spacer"></div>
         <div id="mcq" class="answers"></div>
         <div id="input-area" class="input-wrap hidden">
-          <input id="answer-input" type="text" placeholder="Svar (f.eks. 42 eller 5a)" />
+          <input id="answer-input" type="text" placeholder="Svar (f.eks. 42, 5a eller a2)" />
           <button class="btn success" id="submit-answer">Send</button>
         </div>
         <div class="spacer"></div>
@@ -174,7 +183,6 @@
 
       <div class="content hidden" id="screen-profile">
         <h2>Profil</h2>
-
         <div class="panel" style="margin-bottom:12px">
           <div class="row" style="gap:8px; flex-wrap:wrap">
             <div class="badge" id="prof-total-solved">Totalt løst: –</div>
@@ -183,7 +191,6 @@
             <div class="badge hidden" id="prof-last-pb"></div>
           </div>
         </div>
-
         <div class="panel" style="margin-bottom:12px">
           <div class="row" style="justify-content:space-between; align-items:center">
             <h3 style="margin:6px 0">Mine feil (siste 5)</h3>
@@ -191,7 +198,6 @@
           </div>
           <ul class="clean" id="mistakes-list"></ul>
         </div>
-
         <div class="panel">
           <div class="row" style="justify-content:space-between; align-items:center">
             <h3 style="margin:6px 0">Avansert visning</h3>
@@ -205,56 +211,35 @@
             <div class="section">
               <h3>Likninger</h3>
               <div class="grid cols-2">
-                <div>
-                  <h4>Addisjon</h4>
-                  <ul class="clean" id="prof-eadd"></ul>
-                </div>
-                <div>
-                  <h4>Subtraksjon</h4>
-                  <ul class="clean" id="prof-esub"></ul>
-                </div>
-                <div>
-                  <h4>Multiplikasjon</h4>
-                  <ul class="clean" id="prof-emul"></ul>
-                </div>
-                <div>
-                  <h4>Divisjon</h4>
-                  <ul class="clean" id="prof-ediv"></ul>
-                </div>
-                <div>
-                  <h4>Legendarisk</h4>
-                  <ul class="clean" id="prof-eleg"></ul>
-                </div>
+                <div><h4>Addisjon</h4><ul class="clean" id="prof-eadd"></ul></div>
+                <div><h4>Subtraksjon</h4><ul class="clean" id="prof-esub"></ul></div>
+                <div><h4>Multiplikasjon</h4><ul class="clean" id="prof-emul"></ul></div>
+                <div><h4>Divisjon</h4><ul class="clean" id="prof-ediv"></ul></div>
+                <div><h4>Legendarisk</h4><ul class="clean" id="prof-eleg"></ul></div>
               </div>
             </div>
             <div class="section">
               <h3>Algebra (bokstaver)</h3>
               <div class="grid cols-2">
-                <div>
-                  <h4>Addisjon</h4>
-                  <ul class="clean" id="prof-aadd"></ul>
-                </div>
-                <div>
-                  <h4>Subtraksjon</h4>
-                  <ul class="clean" id="prof-asub"></ul>
-                </div>
-                <div>
-                  <h4>Multiplikasjon</h4>
-                  <ul class="clean" id="prof-amul"></ul>
-                </div>
-                <div>
-                  <h4>Divisjon</h4>
-                  <ul class="clean" id="prof-adiv"></ul>
-                </div>
-                <div>
-                  <h4>Legendarisk</h4>
-                  <ul class="clean" id="prof-aleg"></ul>
-                </div>
+                <div><h4>Addisjon</h4><ul class="clean" id="prof-aadd"></ul></div>
+                <div><h4>Subtraksjon</h4><ul class="clean" id="prof-asub"></ul></div>
+                <div><h4>Multiplikasjon</h4><ul class="clean" id="prof-amul"></ul></div>
+                <div><h4>Divisjon</h4><ul class="clean" id="prof-adiv"></ul></div>
+                <div><h4>Eksponent</h4><ul class="clean" id="prof-aexp"></ul></div>
+                <div><h4>Legendarisk</h4><ul class="clean" id="prof-aleg"></ul></div>
+              </div>
+            </div>
+            <div class="section">
+              <h3>Regnerekkefølge</h3>
+              <div class="grid cols-2">
+                <div><h4>+</h4><ul class="clean" id="prof-oplus"></ul></div>
+                <div><h4>+ −</h4><ul class="clean" id="prof-opm"></ul></div>
+                <div><h4>+ − ×</h4><ul class="clean" id="prof-opmx"></ul></div>
+                <div><h4>+ − × ÷</h4><ul class="clean" id="prof-opmxd"></ul></div>
               </div>
             </div>
           </div>
         </div>
-
         <div class="spacer"></div>
         <div class="row">
           <button class="btn" id="back-from-profile">Tilbake</button>
@@ -272,195 +257,190 @@
   <script>
     // --- State ---
     const State = {
-      topic: null, // 'mul' | 'eqn' | 'alg' | 'practice'
-      op: null,    // 'add' | 'sub' | 'mul' | 'div' | 'legend' | 'mulonly'
+      topic: null, // 'mul' | 'eqn' | 'alg' | 'ord' | 'practice' | 'tables'
+      op: null,    // 'add' | 'sub' | 'mul' | 'div' | 'legend' | 'exp' | 'mulonly' | 'p'|'pm'|'pmx'|'pmxd' | 'practice'
       mode: 'mcq', // 'mcq' | 'input' | 'mixed'
-      duration: 60, // seconds
+      duration: 60,
       rangeMin: 0,
       rangeMax: 10,
-      choicesN: 3, // MCQ alternatives
-      eqnMax: 20,  // likninger range (default 0–20)
-      algMax: 20,  // algebra letters range (default 0–20)
+      choicesN: 3,
+      eqnMax: 20,
+      algMax: 20,
+      ordMax: 20,
       startedAt: 0,
       endsAt: 0,
       timerId: null,
-      // stats
       total: 0,
       correct: 0,
-      times: [], // per-question ms
+      times: [],
       misses: [], // {q, correctText, givenText}
-      queue: [], // adaptive revisit of items
+      queue: [],
       mixedCounter: 0,
       practiceMode: false,
       practiceQueue: [],
+      tablesMode: false,
+      tablesBase: null,
+      tablesQueue: [],
+      mulZeroUsed: false,
+      mulOneUsed: false,
     };
 
     const el = id => document.getElementById(id);
-    const screens = { start: el('screen-start'), setup: el('screen-setup'), play: el('screen-play'), end: el('screen-end'), profile: el('screen-profile') };
+    const screens = { start: el('screen-start'), tables: el('screen-tables'), setup: el('screen-setup'), play: el('screen-play'), end: el('screen-end'), profile: el('screen-profile') };
     const modePill = el('modePill'); const timerEl = el('timer'); const timerPill = el('timerPill');
 
-    function show(name){ Object.values(screens).forEach(s => s.classList.add('hidden')); screens[name].classList.remove('hidden'); if(name==='play') timerPill.classList.remove('hidden'); else timerPill.classList.add('hidden'); window.scrollTo({top:0, behavior:'instant'}); if(name==='start') renderStartPB(); }
+    function show(name){ Object.values(screens).forEach(s => s.classList.add('hidden')); screens[name].classList.remove('hidden'); if(name==='play' && !State.tablesMode) timerPill.classList.remove('hidden'); else timerPill.classList.add('hidden'); window.scrollTo({top:0, behavior:'instant'}); if(name==='start') renderStartPB(); }
 
-    // --- Navigation ---
+    // --- Start navigation ---
     document.querySelectorAll('#screen-start [data-topic]').forEach(btn => { btn.addEventListener('click', () => { State.topic = btn.dataset.topic; State.op = null; setupScreen(); show('setup'); }); });
+    el('open-profile').addEventListener('click', () => { renderProfile(); show('profile'); });
+    el('open-tables').addEventListener('click', () => { renderTablesButtons(); show('tables'); });
+
+    // Tables screen
+    function renderTablesButtons(){ const wrap = el('tables-buttons'); wrap.innerHTML=''; for(let n=0;n<=10;n++){ const b=document.createElement('button'); b.className='btn'; b.textContent=`${n}-gangen`; b.addEventListener('click', ()=>startTables(n)); wrap.appendChild(b);} }
+    el('back-from-tables').addEventListener('click', () => show('start'));
+
+    function startTables(n){ State.topic='tables'; State.tablesMode=true; State.tablesBase=n; State.mode='input'; // input-only
+      // build 10 tasks from 0..10 sampled without replacement
+      const ks = [...Array(11).keys()]; // 0..10
+      for(let i=ks.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [ks[i],ks[j]]=[ks[j],ks[i]]; }
+      const pick = ks.slice(0,10);
+      State.tablesQueue = pick.map(k => ({a:n, b:k}));
+      // reset stats; no timer
+      State.total=0; State.correct=0; State.times=[]; State.misses=[]; State.queue=[]; State.mixedCounter=0; State.practiceMode=false;
+      if(State.timerId){ clearInterval(State.timerId); State.timerId=null; }
+      timerEl.textContent='';
+      show('play'); updateProgress(); modePill.textContent = `Gangetabell: ${n}-gangen • 10 oppgaver`;
+      nextQuestion();
+    }
+
+    // Setup navigation
     el('back-to-topic').addEventListener('click', () => { show('start'); });
     el('start-run').addEventListener('click', () => { startRun(); });
     el('retry').addEventListener('click', () => { show('setup'); });
     el('return').addEventListener('click', () => { show('start'); });
 
-    document.getElementById('open-profile').addEventListener('click', () => { renderProfile(); show('profile'); });
-    document.getElementById('back-from-profile').addEventListener('click', () => { show('start'); });
-    document.getElementById('reset-profile').addEventListener('click', () => { if(confirm('Slette alle profil‑data på denne enheten?')){ const keys = Object.keys(localStorage); for(const k of keys){ if(k.startsWith('STATS::') || k.startsWith('PB::') || k==='MISTAKES') localStorage.removeItem(k); } renderProfile(); renderStartPB(); } });
+    el('back-from-profile').addEventListener('click', () => { show('start'); });
+    el('reset-profile').addEventListener('click', () => { if(confirm('Slette alle profil‑data på denne enheten?')){ const keys = Object.keys(localStorage); for(const k of keys){ if(k.startsWith('STATS::') || k.startsWith('PB::') || k==='MISTAKES') localStorage.removeItem(k); } renderProfile(); renderStartPB(); } });
 
-    document.getElementById('toggle-advanced').addEventListener('click', () => { const area = el('advanced-area'); const btn = document.getElementById('toggle-advanced'); const willShow = area.classList.contains('hidden'); if(willShow){ renderAdvanced(); area.classList.remove('hidden'); btn.textContent='Skjul'; } else { area.classList.add('hidden'); btn.textContent='Vis'; } });
     document.getElementById('practice-mistakes').addEventListener('click', () => { const list = loadMistakes(); if(!list.length){ alert('Ingen feil å øve på (bra jobbet!).'); return; } startPracticeRun(list); });
+    document.getElementById('toggle-advanced').addEventListener('click', () => { const area = el('advanced-area'); const btn = document.getElementById('toggle-advanced'); const willShow = area.classList.contains('hidden'); if(willShow){ renderAdvanced(); area.classList.remove('hidden'); btn.textContent='Skjul'; } else { area.classList.add('hidden'); btn.textContent='Vis'; } });
 
-    // --- Setup screen render ---
-    function setupScreen(){
-      let title = ''; const opButtons = el('op-buttons'); opButtons.innerHTML = '';
-      // Reset range sections
-      el('eqn-range-section').classList.add('hidden'); el('alg-range-section').classList.add('hidden');
-
-      if(State.topic === 'mul'){
-        title = 'Multiplikasjon – oppsett';
-        const b = document.createElement('button'); b.className='btn'; b.textContent='Ganger (0–10)'; b.dataset.op='mulonly'; b.addEventListener('click', () => { selectOp('mulonly', b); }); opButtons.appendChild(b);
-      } else if(State.topic === 'eqn'){
-        title = 'Likninger – oppsett';
-        const ops = [ {k:'add', t:'Addisjon'}, {k:'sub', t:'Subtraksjon'}, {k:'mul', t:'Multiplikasjon'}, {k:'div', t:'Divisjon'}, {k:'legend', t:'Legendarisk (blandet)'} ];
-        ops.forEach(o => { const b = document.createElement('button'); b.className='btn'; b.textContent=o.t; b.dataset.op=o.k; b.addEventListener('click', () => { selectOp(o.k, b); }); opButtons.appendChild(b); });
-        el('eqn-range-section').classList.remove('hidden'); renderEqnRangeButtons();
-      } else if(State.topic === 'alg'){
-        title = 'Algebra (bokstaver) – oppsett';
-        const ops = [ {k:'add', t:'Addisjon'}, {k:'sub', t:'Subtraksjon'}, {k:'mul', t:'Multiplikasjon'}, {k:'div', t:'Divisjon'}, {k:'legend', t:'Legendarisk (blandet)'} ];
-        ops.forEach(o => { const b = document.createElement('button'); b.className='btn'; b.textContent=o.t; b.dataset.op=o.k; b.addEventListener('click', () => { selectOp(o.k, b); }); opButtons.appendChild(b); });
-        el('alg-range-section').classList.remove('hidden'); renderAlgRangeButtons();
-      }
-
-      el('setup-title').textContent = title;
-
-      // Time buttons
-      document.querySelectorAll('#time-buttons .btn').forEach(b => { b.classList.remove('primary'); b.onclick = () => { document.querySelectorAll('#time-buttons .btn').forEach(bb => bb.classList.remove('primary')); b.classList.add('primary'); State.duration = parseInt(b.dataset.time, 10); }; });
-      document.querySelector('#time-buttons [data-time="60"]').classList.add('primary'); State.duration = 60;
-
-      // Mode buttons
-      document.querySelectorAll('#mode-buttons .btn').forEach(b => { b.classList.remove('primary'); b.onclick = () => { document.querySelectorAll('#mode-buttons .btn').forEach(bb => bb.classList.remove('primary')); b.classList.add('primary'); State.mode = b.dataset.mode; }; });
-      document.querySelector('#mode-buttons [data-mode="mixed"]').classList.add('primary'); State.mode = 'mixed';
-
-      // Choices buttons (3 vs 4)
-      document.querySelectorAll('#choices-buttons .btn').forEach(b => { b.classList.remove('primary'); b.onclick = () => { document.querySelectorAll('#choices-buttons .btn').forEach(bb => bb.classList.remove('primary')); b.classList.add('primary'); State.choicesN = parseInt(b.dataset.n, 10); }; });
-      document.querySelector('#choices-buttons [data-n="3"]').classList.add('primary'); State.choicesN = 3;
-
-      modePill.textContent = 'Klar';
+    // --- Setup screen ---
+    function setupScreen(){ let title=''; const opButtons = el('op-buttons'); opButtons.innerHTML=''; el('eqn-range-section').classList.add('hidden'); el('alg-range-section').classList.add('hidden'); el('ord-range-section').classList.add('hidden');
+      if(State.topic==='mul'){ title='Multiplikasjon – oppsett'; const b=document.createElement('button'); b.className='btn'; b.textContent='Ganger (0–10)'; b.dataset.op='mulonly'; b.onclick=()=>selectOp('mulonly',b); opButtons.appendChild(b); }
+      else if(State.topic==='eqn'){ title='Likninger – oppsett'; ['add','sub','mul','div','legend'].forEach(k=>{ const t={add:'Addisjon', sub:'Subtraksjon', mul:'Multiplikasjon', div:'Divisjon', legend:'Legendarisk (blandet)'}[k]; const b=document.createElement('button'); b.className='btn'; b.textContent=t; b.dataset.op=k; b.onclick=()=>selectOp(k,b); opButtons.appendChild(b); }); el('eqn-range-section').classList.remove('hidden'); renderRangeButtons('#eqn-range-buttons','eqnMax',20); }
+      else if(State.topic==='alg'){ title='Algebra (bokstaver) – oppsett'; ['add','sub','mul','div','exp','legend'].forEach(k=>{ const t={add:'Addisjon', sub:'Subtraksjon', mul:'Multiplikasjon', div:'Divisjon', exp:'Eksponent', legend:'Legendarisk (blandet)'}[k]; const b=document.createElement('button'); b.className='btn'; b.textContent=t; b.dataset.op=k; b.onclick=()=>selectOp(k,b); opButtons.appendChild(b); }); el('alg-range-section').classList.remove('hidden'); renderRangeButtons('#alg-range-buttons','algMax',20); }
+      else if(State.topic==='ord'){ title='Regnerekkefølge – oppsett'; [{k:'p',t:'+'},{k:'pm',t:'+ −'},{k:'pmx',t:'+ − ×'},{k:'pmxd',t:'+ − × ÷'}].forEach(o=>{ const b=document.createElement('button'); b.className='btn'; b.textContent=o.t; b.dataset.op=o.k; b.onclick=()=>selectOp(o.k,b); opButtons.appendChild(b); }); el('ord-range-section').classList.remove('hidden'); renderRangeButtons('#ord-range-buttons','ordMax',20); }
+      el('setup-title').textContent=title;
+      // time buttons
+      document.querySelectorAll('#time-buttons .btn').forEach(b=>{ b.classList.remove('primary'); b.onclick=()=>{ document.querySelectorAll('#time-buttons .btn').forEach(bb=>bb.classList.remove('primary')); b.classList.add('primary'); State.duration=parseInt(b.dataset.time,10); }; }); document.querySelector('#time-buttons [data-time="60"]').classList.add('primary'); State.duration=60;
+      // mode buttons
+      document.querySelectorAll('#mode-buttons .btn').forEach(b=>{ b.classList.remove('primary'); b.onclick=()=>{ document.querySelectorAll('#mode-buttons .btn').forEach(bb=>bb.classList.remove('primary')); b.classList.add('primary'); State.mode=b.dataset.mode; }; }); document.querySelector('#mode-buttons [data-mode="mixed"]').classList.add('primary'); State.mode='mixed';
+      // choices
+      document.querySelectorAll('#choices-buttons .btn').forEach(b=>{ b.classList.remove('primary'); b.onclick=()=>{ document.querySelectorAll('#choices-buttons .btn').forEach(bb=>bb.classList.remove('primary')); b.classList.add('primary'); State.choicesN=parseInt(b.dataset.n,10); }; }); document.querySelector('#choices-buttons [data-n="3"]').classList.add('primary'); State.choicesN=3;
+      modePill.textContent='Klar';
     }
-
-    function renderEqnRangeButtons(){ const note = el('eqn-note'); note.textContent = 'Velg tallområde for likninger (gjelder også Legendarisk).'; document.querySelectorAll('#eqn-range-buttons .btn').forEach(b => { b.classList.remove('primary'); b.onclick = () => { document.querySelectorAll('#eqn-range-buttons .btn').forEach(bb => bb.classList.remove('primary')); b.classList.add('primary'); State.eqnMax = parseInt(b.dataset.max, 10); }; }); document.querySelector('#eqn-range-buttons [data-max="20"]').classList.add('primary'); State.eqnMax = 20; }
-    function renderAlgRangeButtons(){ const note = el('alg-note'); note.textContent = 'Velg tallområde for koeffisienter (gjelder også Legendarisk).'; document.querySelectorAll('#alg-range-buttons .btn').forEach(b => { b.classList.remove('primary'); b.onclick = () => { document.querySelectorAll('#alg-range-buttons .btn').forEach(bb => bb.classList.remove('primary')); b.classList.add('primary'); State.algMax = parseInt(b.dataset.max, 10); }; }); document.querySelector('#alg-range-buttons [data-max="20"]').classList.add('primary'); State.algMax = 20; }
-
-    function selectOp(op, button){ State.op = op; document.querySelectorAll('#op-buttons .btn').forEach(bb => bb.classList.remove('primary')); button.classList.add('primary'); if(State.topic==='eqn') renderEqnRangeButtons(); if(State.topic==='alg') renderAlgRangeButtons(); }
+    function renderRangeButtons(selector, key, def){ document.querySelectorAll(selector+' .btn').forEach(b=>{ b.classList.remove('primary'); b.onclick=()=>{ document.querySelectorAll(selector+' .btn').forEach(bb=>bb.classList.remove('primary')); b.classList.add('primary'); State[key]=parseInt(b.dataset.max,10); }; }); document.querySelector(selector+' [data-max="20"]').classList.add('primary'); State[key]=def; }
+    function selectOp(op, button){ State.op=op; document.querySelectorAll('#op-buttons .btn').forEach(bb=>bb.classList.remove('primary')); button.classList.add('primary'); }
 
     // --- Utils ---
     function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
     function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];} return arr; }
-    function normAlgebraText(k){ if(k===0) return '0'; if(k===1) return 'a'; if(k===-1) return '-a'; return `${k}a`; }
-    function parseAnswerText(str){ const s = String(str).trim().toLowerCase().replace(/\s+/g,''); if(s==='') return {kind:'text', value:NaN, text:''}; if(/^-?\d+$/.test(s)){ const v = parseInt(s,10); return {kind:'num', value:v, text:String(v)}; } const m = s.match(/^(-?)(\d+)?a$/); if(m){ const sign = m[1]==='-'?-1:1; const digits = m[2]; const coeff = (digits? parseInt(digits,10) : 1) * sign; return {kind:'alg', value:coeff, text:normAlgebraText(coeff)}; } return {kind:'text', value:NaN, text:s}; }
-
-    function buildChoices(correctVal, pool, n, kind){ const uniq = Array.from(new Set(pool.map(v => kind==='alg'? normAlgebraText(v) : String(v)))); const correctText = (kind==='alg'? normAlgebraText(correctVal) : String(correctVal)); const distractors = uniq.filter(t => t!==correctText); while(distractors.length < n-1){ const delta = randInt(-5,5); const v = (kind==='alg')? normAlgebraText(correctVal + delta) : String((parseInt(correctVal)||0) + delta); if(v!==correctText && !distractors.includes(v)) distractors.push(v); } shuffle(distractors); const picks = distractors.slice(0,n-1); const out = [correctText, ...picks]; return shuffle(out); }
+    function toSuperscriptDigits(numStr){ const map={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}; return String(numStr).split('').map(ch=>map[ch]||ch).join(''); }
+    function formatDisplay(text){ // replace a\d+ with a^superscript-digits
+      return String(text).replace(/a(\d+)/g, (_,d)=>'a'+toSuperscriptDigits(d));
+    }
+    function normAlg(k,e){ if(k===0) return '0'; const exp=(e===1||e===undefined)?'':String(e); if(k===1) return 'a'+exp; if(k===-1) return '-a'+exp; return String(k)+'a'+exp; }
+    function parseAnswerText(str){ const s=String(str).trim().toLowerCase().replace(/\s+/g,''); if(s==='') return {kind:'text', value:NaN, coeff:NaN, exp:NaN, text:''}; if(/^-?\d+$/.test(s)) return {kind:'num', value:parseInt(s,10), text:String(parseInt(s,10))}; const m=s.match(/^(-?)(\d+)?a(\d+)?$/); if(m){ const sign=m[1]==='-'?-1:1; const c=m[2]?parseInt(m[2],10):1; const e=m[3]?parseInt(m[3],10):1; const coeff=sign*c; return {kind:'alg', coeff, exp:e, text:normAlg(coeff,e)}; } return {kind:'text', value:NaN, coeff:NaN, exp:NaN, text:s}; }
+    function buildChoices(correctVal, pool, n, kind, exp){ let correctText; let opts=[]; if(kind==='alg'){ correctText=normAlg(correctVal,exp); opts=Array.from(new Set(pool.map(v=>normAlg(v,exp)))); } else { correctText=String(correctVal); opts=Array.from(new Set(pool.map(v=>String(v)))); } const distractors=opts.filter(t=>t!==correctText); while(distractors.length<n-1){ if(kind==='alg'){ const delta=randInt(-2,2); const v=normAlg(correctVal+delta,exp); if(v!==correctText && !distractors.includes(v)) distractors.push(v); } else { const delta=randInt(-5,5); const v=String((parseInt(correctVal)||0)+delta); if(v!==correctText && !distractors.includes(v)) distractors.push(v); } } shuffle(distractors); const picks=distractors.slice(0,n-1); return shuffle([correctText,...picks]); }
 
     // --- Generators ---
-    function genMulQuestion(){ const a = randInt(State.rangeMin, State.rangeMax); const b = randInt(State.rangeMin, State.rangeMax); const correct = a*b; const display = `${a} × ${b} = ?`; const near = [correct + a, correct - a, correct + b, correct - b]; const neighbors = [ (a+1)*b, (a-1>=0? (a-1)*b : NaN), a*(b+1), (b-1>=0? a*(b-1) : NaN) ]; const pool = [correct, ...near, ...neighbors].filter(v => Number.isFinite(v) && v>=0); const choices = buildChoices(correct, pool, State.choicesN, 'num'); return {topic:'mul', type:'mul', display, correctText:String(correct), kind:'num', choices}; }
+    function genMulQuestion(){
+      let a,b; let tries=0;
+      while(true){ a=randInt(State.rangeMin, State.rangeMax); b=randInt(State.rangeMin, State.rangeMax); const has0 = (a===0||b===0); const has1 = (a===1||b===1); if((has0 && State.mulZeroUsed) || (has1 && State.mulOneUsed)){ if(++tries<50) continue; } break; }
+      const correct=a*b; const display=`${a} × ${b} = ?`;
+      if(a===0||b===0) State.mulZeroUsed=true; if(a===1||b===1) State.mulOneUsed=true;
+      const near=[correct+a, correct-a, correct+b, correct-b]; const neighbors=[(a+1)*b, (a-1>=0?(a-1)*b:NaN), a*(b+1), (b-1>=0?a*(b-1):NaN)]; const pool=[correct,...near,...neighbors].filter(v=>Number.isFinite(v)&&v>=0); const choices=buildChoices(correct,pool,State.choicesN,'num'); return {topic:'mul', display, correctText:String(correct), kind:'num', choices};
+    }
 
     function eqnMax(){ return State.eqnMax; }
-    function genEqnQuestion(){ const ops = State.op === 'legend' ? ['add','sub','mul','div'] : [State.op]; const op = ops[randInt(0,ops.length-1)]; const MAX = eqnMax(); let a,b,x,display,correct; switch(op){ case 'add': { a = randInt(0,MAX); x = randInt(0,MAX - a); b = x + a; display = `x + ${a} = ${b}`; correct = x; break; } case 'sub': { a = randInt(0,MAX); x = randInt(a,MAX); b = x - a; display = `x − ${a} = ${b}`; correct = x; break; } case 'mul': { a = randInt(1, Math.max(1, MAX)); const xMax = Math.floor(MAX / a); x = randInt(0, Math.max(0, xMax)); b = a*x; display = `${a} × x = ${b}`; correct = x; break; } case 'div': { b = randInt(1, MAX); const xCap = Math.max(1, Math.floor(MAX / b)); x = randInt(1, xCap); a = b * x; display = `${a} ÷ x = ${b}`; correct = x; break; } } const spread = (MAX<=20)? 2 : 5; const pool = [correct, correct-1, correct+1, correct-spread, correct+spread].filter(v => Number.isFinite(v) && v>=0); const choices = buildChoices(correct, pool, State.choicesN, 'num'); return {topic:'eqn', type:'eqn', op, display, correctText:String(correct), kind:'num', choices}; }
+    function genEqnQuestion(){ const ops=State.op==='legend'?['add','sub','mul','div']:[State.op]; const op=ops[randInt(0,ops.length-1)]; const MAX=eqnMax(); let a,b,x,display,correct; switch(op){ case 'add': a=randInt(0,MAX); x=randInt(0,MAX-a); b=x+a; display=`x + ${a} = ${b}`; correct=x; break; case 'sub': a=randInt(0,MAX); x=randInt(a,MAX); b=x-a; display=`x − ${a} = ${b}`; correct=x; break; case 'mul': a=randInt(1,Math.max(1,MAX)); const xMax=Math.floor(MAX/a); x=randInt(0,Math.max(0,xMax)); b=a*x; display=`${a} × x = ${b}`; correct=x; break; case 'div': b=randInt(1,MAX); const xCap=Math.max(1,Math.floor(MAX/b)); x=randInt(1,xCap); a=b*x; display=`${a} ÷ x = ${b}`; correct=x; break; } const spread=(MAX<=20)?2:5; const pool=[correct, correct-1, correct+1, correct-spread, correct+spread].filter(v=>Number.isFinite(v)&&v>=0); const choices=buildChoices(correct,pool,State.choicesN,'num'); return {topic:'eqn', display, correctText:String(correct), kind:'num', choices}; }
 
     function algMax(){ return State.algMax; }
-    function genAlgLettersQuestion(){ const ops = State.op === 'legend' ? ['add','sub','mul','div'] : [State.op]; const op = ops[randInt(0,ops.length-1)]; const MAX = algMax(); let m,n,k,display,correctCoeff; switch(op){ case 'add': { m = randInt(-MAX,MAX); n = randInt(-MAX,MAX); correctCoeff = m + n; display = `${m===1?'a':m+'a'} + ${n===1?'a':n+'a'} = ?`; break; } case 'sub': { m = randInt(-MAX,MAX); n = randInt(-MAX,MAX); correctCoeff = m - n; display = `${m===1?'a':m+'a'} − ${n===1?'a':n+'a'} = ?`; break; } case 'mul': { m = randInt(-MAX,MAX); k = randInt(0,MAX); correctCoeff = m * k; const left = (m===1?'a':m+'a'); display = `${left} × ${k} = ?`; break; } case 'div': { k = randInt(1,Math.max(1,Math.min(10,MAX))); const q = randInt(-Math.floor(MAX/Math.max(1,k)), Math.floor(MAX/Math.max(1,k))); m = k*q; correctCoeff = q; display = `${m===1?'a':m+'a'} ÷ ${k} = ?`; break; } } const correctText = normAlgebraText(correctCoeff); const step = (MAX<=20)? 1 : 5; const poolCoeffs = [correctCoeff-2*step, correctCoeff-step, correctCoeff, correctCoeff+step, correctCoeff+2*step]; const choices = buildChoices(correctCoeff, poolCoeffs, State.choicesN, 'alg'); return {topic:'alg', type:'algLetters', op, display, correctText, kind:'alg', choices}; }
+    function genAlgLettersQuestion(){ const ops= State.op==='legend' ? ['add','sub','mul','div','exp'] : [State.op]; const op=ops[randInt(0,ops.length-1)]; const MAX=algMax(); let display, correctCoeff, correctExp=1; let m,n,k,e1; switch(op){
+        case 'add': m=randInt(-MAX,MAX); n=randInt(-MAX,MAX); e1=randInt(1,3); display=`${normAlg(m,e1)} + ${normAlg(n,e1)} = ?`; correctCoeff=m+n; correctExp=e1; break;
+        case 'sub': m=randInt(-MAX,MAX); n=randInt(-MAX,MAX); e1=randInt(1,3); display=`${normAlg(m,e1)} − ${normAlg(n,e1)} = ?`; correctCoeff=m-n; correctExp=e1; break;
+        case 'mul': m=randInt(-MAX,MAX); k=randInt(0,MAX); e1=randInt(1,3); display=`${normAlg(m,e1)} × ${k} = ?`; correctCoeff=m*k; correctExp=e1; break;
+        case 'div': k=randInt(1,Math.max(1,Math.min(10,MAX))); const q=randInt(-Math.floor(MAX/Math.max(1,k)), Math.floor(MAX/Math.max(1,k))); e1=randInt(1,3); m=k*q; display=`${normAlg(m,e1)} ÷ ${k} = ?`; correctCoeff=q; correctExp=e1; break;
+        case 'exp': {
+          const kind=randInt(1,4); if(kind===1){ e1=randInt(1,3); m=randInt(-MAX,MAX); n=randInt(-MAX,MAX); display=`${normAlg(m,e1)} + ${normAlg(n,e1)} = ?`; correctCoeff=m+n; correctExp=e1; }
+          else if(kind===2){ e1=randInt(1,3); m=randInt(-MAX,MAX); n=randInt(-MAX,MAX); display=`${normAlg(m,e1)} − ${normAlg(n,e1)} = ?`; correctCoeff=m-n; correctExp=e1; }
+          else if(kind===3){ e1=randInt(1,3); const r=randInt(1,3); m=randInt(-MAX,MAX); display=`${normAlg(m,e1)} × a${r===1?'':r} = ?`; correctCoeff=m; correctExp=e1+r; }
+          else { e1=randInt(2,4); const r=randInt(1,e1); m=randInt(-MAX,MAX); display=`${normAlg(m,e1)} ÷ a${r===1?'':r} = ?`; correctCoeff=m; correctExp=e1-r; }
+        } break; }
+      const correctText=normAlg(correctCoeff, correctExp); const step=(MAX<=20)?1:5; const poolCoeffs=[correctCoeff-2*step, correctCoeff-step, correctCoeff, correctCoeff+step, correctCoeff+2*step]; const choices=buildChoices(correctCoeff,poolCoeffs,State.choicesN,'alg',correctExp); return {topic:'alg', display, correctText, kind:'alg', choices, exp:correctExp}; }
 
-    // --- Practice mistakes ---
-    function loadMistakes(){ try{ const arr = JSON.parse(localStorage.getItem('MISTAKES')||'[]'); if(Array.isArray(arr)) return arr; }catch{} return []; }
+    function ordMax(){ return State.ordMax; }
+    function genOrderQuestion(){ const set=State.op; const MAX=ordMax(); const allowMul=(set==='pmx'||set==='pmxd'); const allowDiv=(set==='pmxd'); const allowMinus=(set!=='p'); const terms=[]; const termCount = Math.random()<0.5 ? 2 : 3; // vary 2–3 ledd
+      for(let t=0;t<termCount;t++){
+        const chainLen=(allowMul||allowDiv)? (Math.random()<0.5?1:2) : 1; let text=''; let value=null; if(chainLen===1){ let a=randInt(0,MAX); text=String(a); value=a; } else { if(allowDiv && Math.random()<0.5){ const d=randInt(1,Math.max(1,MAX)); const k=randInt(0,MAX); const num=d*k; text=`${num} ÷ ${d}`; value=k; } else { const a=randInt(0,MAX); const b=randInt(0,MAX); text=`${a} × ${b}`; value=a*b; } } terms.push({text,value}); }
+      let expr=terms[0].text; let total=terms[0].value; for(let i=1;i<terms.length;i++){ let op='+'; if(allowMinus) op=(Math.random()<0.5?'+':'−'); expr+=` ${op} ${terms[i].text}`; total=(op==='+')? total+terms[i].value : total-terms[i].value; }
+      const display=`${expr} = ?`; const spread=(MAX<=20)?3:(MAX<=50?7:12); const pool=[total,total-1,total+1,total-spread,total+spread,total-2,total+2].filter(v=>Number.isFinite(v)); const choices=buildChoices(total,pool,State.choicesN,'num'); return {topic:'ord', display, correctText:String(total), kind:'num', choices}; }
+
+    // Practice mistakes
+    function loadMistakes(){ try{ const arr=JSON.parse(localStorage.getItem('MISTAKES')||'[]'); if(Array.isArray(arr)) return arr; }catch{} return []; }
     function saveMistakes(list){ try{ localStorage.setItem('MISTAKES', JSON.stringify(list.slice(0,20))); }catch{} }
-    function addRunMistakesToStorage(){ const list = loadMistakes(); const now = Date.now(); State.misses.forEach(m => { const item = {topic: State.topic, op: State.op, display: m.q, correctText: m.correctText||String(m.correct), kind: (m.correctText && /a/.test(m.correctText))?'alg':(isNaN(parseInt(m.correctText))?'text':'num'), ts: now}; // dedupe by display+correct
-        const exists = list.find(x => x.display===item.display && x.correctText===item.correctText && x.topic===item.topic);
-        if(!exists){ list.unshift(item); }
-    }); saveMistakes(list); }
-
-    function startPracticeRun(list){
-      // Build practice queue from mistakes list
-      State.practiceMode = true; State.topic = 'practice'; State.op = 'practice';
-      State.total = 0; State.correct = 0; State.times = []; State.misses = []; State.queue = []; State.mixedCounter=0;
-      State.practiceQueue = list.map(x => ({...x}));
-      const now = Date.now(); State.startedAt = now; State.endsAt = now + State.duration*1000; // keep chosen duration (default 60)
-      updateTimer(); if(State.timerId) clearInterval(State.timerId); State.timerId = setInterval(updateTimer, 200);
-      show('play'); updateProgress(); modePill.textContent = `Øver på feil • ${State.duration}s`;
-      nextQuestion();
-    }
-
-    function genPracticeQuestion(){ if(State.practiceQueue.length===0) return null; const item = State.practiceQueue.shift(); return {topic:'practice', type:'practice', display:item.display, correctText:item.correctText, kind:item.kind, choices:buildPracticeChoices(item)}; }
-    function buildPracticeChoices(item){ // generate distractors around numeric or algebraic correct
-      if(item.kind==='alg'){ const p = item.correctText; const coeff = parseAnswerText(p).value; const step = 1; const pool = [coeff-2, coeff-1, coeff, coeff+1, coeff+2]; return buildChoices(coeff, pool, State.choicesN, 'alg'); }
-      // numeric
-      const val = parseInt(item.correctText,10); const pool = [val-5, val-1, val, val+1, val+5].filter(v=>Number.isFinite(v)); return buildChoices(val, pool, State.choicesN, 'num'); }
+    function addRunMistakesToStorage(){ const list=loadMistakes(); const now=Date.now(); State.misses.forEach(m=>{ const item={topic:State.topic, op:State.op, display:m.q, correctText:m.correctText||String(m.correct), kind:(/a\d+/.test(m.correctText||''))?'alg':(isNaN(parseInt(m.correctText))?'text':'num'), ts:now}; const exists=list.find(x=>x.display===item.display && x.correctText===item.correctText && x.topic===item.topic); if(!exists) list.unshift(item); }); saveMistakes(list); }
+    function startPracticeRun(list){ State.practiceMode=true; State.tablesMode=false; State.topic='practice'; State.op='practice'; State.total=0; State.correct=0; State.times=[]; State.misses=[]; State.queue=[]; State.mixedCounter=0; State.practiceQueue=list.map(x=>({...x})); const now=Date.now(); State.startedAt=now; State.endsAt=now+State.duration*1000; updateTimer(); if(State.timerId) clearInterval(State.timerId); State.timerId=setInterval(updateTimer,200); show('play'); updateProgress(); modePill.textContent=`Øver på feil • ${State.duration}s`; nextQuestion(); }
 
     // --- Run lifecycle ---
-    let currentQ = null; let questionStart = 0;
+    let currentQ=null; let questionStart=0;
+    function startRun(){ if(!State.op){ State.op = (State.topic==='mul') ? 'mulonly' : (State.topic==='ord'?'p':'add'); } State.practiceMode=false; State.tablesMode=false; State.practiceQueue=[]; State.total=0; State.correct=0; State.times=[]; State.misses=[]; State.queue=[]; State.mixedCounter=0; State.mulZeroUsed=false; State.mulOneUsed=false; const now=Date.now(); State.startedAt=now; State.endsAt=now+State.duration*1000; updateTimer(); if(State.timerId) clearInterval(State.timerId); State.timerId=setInterval(updateTimer,200); show('play'); nextQuestion(); updateProgress(); modePill.textContent=labelForRun(); }
+    function labelForRun(){ const tMap={mul:'Multiplikasjon', eqn:'Likninger', alg:'Algebra (bokstaver)', ord:'Regnerekkefølge', practice:'Øver på feil', tables:'Gangetabell'}; const oMap={add:'Addisjon', sub:'Subtraksjon', mul:'Multiplikasjon', div:'Divisjon', exp:'Eksponent', legend:'Legendarisk', mulonly:'Ganger', p:'+', pm:'+ −', pmx:'+ − ×', pmxd:'+ − × ÷', practice:'Feil'}; const t=tMap[State.topic]||''; const o=oMap[State.op]||''; const m=State.mode==='mcq'?'Flervalg':(State.mode==='input'?'Skriv selv':'Mikset'); return `${t} • ${o} • ${m} • ${State.duration}s`; }
+    function updateTimer(){ if(State.tablesMode){ timerEl.textContent=''; return; } const remain=Math.max(0, State.endsAt - Date.now()); const s=Math.ceil(remain/1000); const mm=String(Math.floor(s/60)).padStart(2,'0'); const ss=String(s%60).padStart(2,'0'); timerEl.textContent=`${mm}:${ss}`; if(remain<=0){ endRun(); } }
 
-    function startRun(){ if(!State.op){ State.op = (State.topic==='mul') ? 'mulonly' : 'add'; } State.practiceMode=false; State.practiceQueue=[]; State.total = 0; State.correct = 0; State.times = []; State.misses = []; State.queue = []; State.mixedCounter=0; const now = Date.now(); State.startedAt = now; State.endsAt = now + State.duration*1000; updateTimer(); if(State.timerId) clearInterval(State.timerId); State.timerId = setInterval(updateTimer, 200); show('play'); nextQuestion(); updateProgress(); modePill.textContent = labelForRun(); }
+    function nextQuestion(){ if(State.tablesMode){ if(State.tablesQueue.length===0){ endRun(); return; } const item=State.tablesQueue.shift(); const display=`${item.a} × ${item.b} = ?`; currentQ={topic:'tables', display, correctText:String(item.a*item.b), kind:'num', choices:[]}; renderQuestion(currentQ); questionStart=Date.now(); return; }
+      if(State.practiceMode){ if(State.practiceQueue.length===0){ endRun(); return; } const it=State.practiceQueue.shift(); currentQ={topic:'practice', display:it.display, correctText:it.correctText, kind:it.kind, choices:buildPracticeChoices(it)}; renderQuestion(currentQ); questionStart=Date.now(); return; }
+      if(Date.now()>=State.endsAt){ endRun(); return; }
+      if(State.queue.length>0){ currentQ=State.queue.shift(); } else { if(State.topic==='mul') currentQ=genMulQuestion(); else if(State.topic==='eqn') currentQ=genEqnQuestion(); else if(State.topic==='alg') currentQ=genAlgLettersQuestion(); else currentQ=genOrderQuestion(); }
+      renderQuestion(currentQ); questionStart=Date.now(); }
 
-    function labelForRun(){ const tMap = {mul:'Multiplikasjon', eqn:'Likninger', alg:'Algebra (bokstaver)', practice:'Øver på feil'}; const oMap = {add:'Addisjon', sub:'Subtraksjon', mul:'Multiplikasjon', div:'Divisjon', legend:'Legendarisk', mulonly:'Ganger', practice:'Feil'}; const t = tMap[State.topic]||''; const o = oMap[State.op]||''; const m = State.mode==='mcq'?'Flervalg':(State.mode==='input'?'Skriv selv':'Mikset'); return `${t} • ${o} • ${m} • ${State.duration}s`; }
+    function buildPracticeChoices(item){ if(item.kind==='alg'){ const p=item.correctText; const parsed=parseAnswerText(p); const coeff=parsed.coeff; const exp=parsed.exp; const pool=[coeff-2,coeff-1,coeff,coeff+1,coeff+2]; return buildChoices(coeff,pool,State.choicesN,'alg',exp); } const val=parseInt(item.correctText,10); const pool=[val-5,val-1,val,val+1,val+5].filter(Number.isFinite); return buildChoices(val,pool,State.choicesN,'num'); }
 
-    function updateTimer(){ const remain = Math.max(0, State.endsAt - Date.now()); const s = Math.ceil(remain/1000); const mm = String(Math.floor(s/60)).padStart(2,'0'); const ss = String(s%60).padStart(2,'0'); timerEl.textContent = `${mm}:${ss}`; if(remain<=0){ endRun(); } }
-
-    function nextQuestion(){ if(Date.now() >= State.endsAt){ endRun(); return; } if(State.practiceMode){ currentQ = genPracticeQuestion(); if(!currentQ){ endRun(); return; } } else if(State.queue.length>0){ currentQ = State.queue.shift(); } else { if(State.topic==='mul') currentQ = genMulQuestion(); else if(State.topic==='eqn') currentQ = genEqnQuestion(); else currentQ = genAlgLettersQuestion(); } renderQuestion(currentQ); questionStart = Date.now(); }
-
-    function renderQuestion(q){ el('question').textContent = q.display; let mode = State.mode; if(State.mode==='mixed'){ State.mixedCounter = (State.mixedCounter+1)%4; mode = (State.mixedCounter===0) ? 'input' : 'mcq'; } el('mcq').className = 'answers' + (State.choicesN===4 ? ' four' : ''); el('mcq').classList.toggle('hidden', mode!=='mcq'); el('input-area').classList.toggle('hidden', mode!=='input'); el('feedback').textContent = ''; if(mode==='mcq'){ const container = el('mcq'); container.innerHTML = ''; const choices = q.choices.slice(); shuffle(choices); choices.forEach((text) => { const d = document.createElement('div'); d.className='answer'; d.tabIndex=0; d.textContent = text; d.dataset.value = text; d.addEventListener('click', () => submitAnswer(text)); container.appendChild(d); }); window.onkeydown = (ev)=>{ if(['1','2','3','4'].includes(ev.key) && !el('mcq').classList.contains('hidden')){ const i = parseInt(ev.key,10)-1; const btn = container.children[i]; if(btn){ btn.click(); } } else if(ev.key==='Enter' && !el('input-area').classList.contains('hidden')){ el('submit-answer').click(); } }; } else { const inp = el('answer-input'); inp.value=''; setTimeout(()=>{ inp.focus(); inp.select(); }, 10); el('submit-answer').onclick = () => { const raw = inp.value; if(String(raw).trim()!=='') submitAnswer(raw); }; window.onkeydown = (ev)=>{ if(ev.key==='Enter' && !el('input-area').classList.contains('hidden')){ el('submit-answer').click(); } else if(['1','2','3','4'].includes(ev.key) && !el('mcq').classList.contains('hidden')){ const container = el('mcq'); const i = parseInt(ev.key,10)-1; const btn = container.children[i]; if(btn){ btn.click(); } } }; } }
-
-    function isCorrect(givenText, q){ if(q.kind==='num'){ const p = parseAnswerText(givenText); if(p.kind!=='num') return false; return String(p.value) === q.correctText; } else if(q.kind==='alg'){ const p = parseAnswerText(givenText); if(p.kind!=='alg') return false; return normAlgebraText(p.value) === q.correctText; } return false; }
-
-    function submitAnswer(answerText){ const rt = Date.now() - questionStart; State.total += 1; State.times.push(rt); const ok = isCorrect(answerText, currentQ); if(ok) State.correct += 1; else { State.misses.push({q: currentQ.display, correctText: currentQ.correctText, givenText: String(answerText)}); if(!State.practiceMode) State.queue.push(currentQ); } updateProgress(); giveFeedback(ok, currentQ.correctText, currentQ.kind); if(State.practiceMode && ok){ // remove from stored mistakes
-        const stored = loadMistakes(); const idx = stored.findIndex(x => x.display===currentQ.display && x.correctText===currentQ.correctText); if(idx>-1){ stored.splice(idx,1); saveMistakes(stored); }
+    function renderQuestion(q){ // Display with superscripts where applicable
+      el('question').textContent = (q.kind==='alg') ? formatDisplay(q.display) : q.display;
+      let mode=State.mode; if(State.mode==='mixed'){ State.mixedCounter=(State.mixedCounter+1)%4; mode=(State.mixedCounter===0)?'input':'mcq'; }
+      el('mcq').className = 'answers' + (State.choicesN===4 ? ' four' : ''); el('mcq').classList.toggle('hidden', mode!=='mcq'); el('input-area').classList.toggle('hidden', mode!=='input'); el('feedback').textContent='';
+      if(mode==='mcq'){
+        const container=el('mcq'); container.innerHTML=''; const choices=q.choices.slice(); shuffle(choices); choices.forEach((text)=>{ const d=document.createElement('div'); d.className='answer'; d.tabIndex=0; d.textContent = (q.kind==='alg') ? formatDisplay(text) : text; d.dataset.value = text; d.onclick=()=>submitAnswer(text); container.appendChild(d); }); window.onkeydown=(ev)=>{ if(['1','2','3','4'].includes(ev.key) && !el('mcq').classList.contains('hidden')){ const i=parseInt(ev.key,10)-1; const btn=container.children[i]; if(btn){ btn.click(); } } else if(ev.key==='Enter' && !el('input-area').classList.contains('hidden')){ el('submit-answer').click(); } };
+      } else {
+        const inp=el('answer-input'); inp.value=''; setTimeout(()=>{ inp.focus(); inp.select(); },10); el('submit-answer').onclick=()=>{ const raw=inp.value; if(String(raw).trim()!=='') submitAnswer(raw); }; window.onkeydown=(ev)=>{ if(ev.key==='Enter' && !el('input-area').classList.contains('hidden')){ el('submit-answer').click(); } else if(['1','2','3','4'].includes(ev.key) && !el('mcq').classList.contains('hidden')){ const container=el('mcq'); const i=parseInt(ev.key,10)-1; const btn=container.children[i]; if(btn){ btn.click(); } } };
       }
-      setTimeout(nextQuestion, 450); }
-
-    function updateProgress(){ el('progressBadge').textContent = `${State.correct} riktige • ${State.total} oppgaver`; const elapsed = Math.max(1, (Date.now()-State.startedAt)/1000); const rpm = Math.round((State.total) / elapsed * 60); el('rateBadge').textContent = `${rpm} / min`; }
-
-    function giveFeedback(ok, correctText, kind){ const f = el('feedback'); if(ok){ f.innerHTML = 'Riktig! ✅'; } else { f.innerHTML = `Feil. Riktig svar: <b>${correctText}</b>`; } const mcq = el('mcq'); if(!mcq.classList.contains('hidden')){ Array.from(mcq.children).forEach(d => { const v = d.dataset.value; d.classList.toggle('correct', v===correctText); d.classList.toggle('wrong', v!==correctText); }); } }
-
-    function endRun(){ if(State.timerId){ clearInterval(State.timerId); State.timerId=null; } show('end'); window.onkeydown = null; const acc = State.total>0 ? Math.round(100*State.correct/State.total) : 0; el('badge-accuracy').textContent = `Treffprosent: ${acc}%`; el('badge-count').textContent = `Oppgaver: ${State.total}`; const avg = State.times.length? Math.round(State.times.reduce((a,b)=>a+b)/State.times.length) : 0; el('badge-avg').textContent = `Snitt-tid: ${avg} ms`; const uniq = []; const seen = new Set(); for(const m of State.misses){ if(!seen.has(m.q)){ uniq.push(m); seen.add(m.q); } if(uniq.length>=3) break; } if(uniq.length){ el('focus-list').innerHTML = '<b>Fokus til neste gang:</b><br>' + uniq.map(m=>`• ${m.q} → <b>${m.correctText}</b>`).join('<br>'); } else { el('focus-list').textContent = 'Sterkt gjennomført! Ingen spesifikke fokusområder.'; }
-      const pbKey = `PB::${State.topic}::${State.op}::${State.mode}::${State.duration}`; const prev = parseInt(localStorage.getItem(pbKey)||'0',10); if(!State.practiceMode && State.correct > prev){ localStorage.setItem(pbKey, String(State.correct)); el('pb').classList.remove('hidden'); el('pb').textContent = `Ny personlig rekord: ${State.correct} riktige! (tidl. ${prev || 0})`; } else if(!State.practiceMode){ el('pb').classList.remove('hidden'); el('pb').textContent = `Personlig rekord står: ${prev || 0} riktige`; } else { el('pb').classList.add('hidden'); }
-      if(!State.practiceMode){ updateProfileStats(State.topic, State.op, State.mode, State.duration, State.total, State.correct); addRunMistakesToStorage(); }
     }
 
-    // --- Profile storage & rendering ---
-    function updateProfileStats(topic, op, mode, duration, solved, correct){ const gKey = 'STATS::GLOBAL'; const g = JSON.parse(localStorage.getItem(gKey) || '{"runsTotal":0,"solvedTotal":0,"correctTotal":0}'); g.runsTotal += 1; g.solvedTotal += solved; g.correctTotal += correct; localStorage.setItem(gKey, JSON.stringify(g)); const key = `STATS::${topic}::${op}::${mode}::${duration}`; const prev = JSON.parse(localStorage.getItem(key) || '{"runs":0,"solved":0,"correct":0,"bestCorrect":0,"bestAcc":0}'); prev.runs += 1; prev.solved += solved; prev.correct += correct; const acc = solved>0 ? Math.round(100*correct/solved) : 0; prev.bestCorrect = Math.max(prev.bestCorrect, correct); prev.bestAcc = Math.max(prev.bestAcc, acc); prev.mode = mode; localStorage.setItem(key, JSON.stringify(prev)); }
+    function isCorrect(givenText, q){ if(q.kind==='num'){ const p=parseAnswerText(givenText); if(p.kind!=='num') return false; return String(p.value)===q.correctText; } else if(q.kind==='alg'){ const p=parseAnswerText(givenText); if(p.kind!=='alg') return false; return p.text===q.correctText; } return false; }
 
-    function renderProfile(){
-      // Simple summary
-      const g = JSON.parse(localStorage.getItem('STATS::GLOBAL') || '{"runsTotal":0,"solvedTotal":0,"correctTotal":0}'); const gAcc = g.solvedTotal>0 ? Math.round(100*g.correctTotal/g.solvedTotal) : 0; el('prof-total-solved').textContent = `Totalt løst: ${g.solvedTotal}`; el('prof-total-acc').textContent = `Total treffprosent: ${gAcc}%`; el('prof-total-runs').textContent = `Økter: ${g.runsTotal}`;
-      // Last PB across modes
-      const best = findBestPB(); const pbBadge = el('prof-last-pb'); if(best){ const label = pbLabel(best); pbBadge.textContent = `Siste PB: ${label} – ${best.bestCorrect} riktige • ${best.bestAcc}% (modus: ${modeLabel(best.mode)})`; pbBadge.classList.remove('hidden'); } else { pbBadge.classList.add('hidden'); }
-      // Mistakes list (last 5)
-      const m = loadMistakes(); const ul = el('mistakes-list'); ul.innerHTML=''; m.slice(0,5).forEach(it => { const li = document.createElement('li'); li.textContent = `${it.display} → ${it.correctText}`; ul.appendChild(li); }); if(m.length===0){ const li = document.createElement('li'); li.textContent = 'Ingen feil registrert (enda).'; ul.appendChild(li); }
-      // Reset advanced view content
-      el('advanced-area').classList.add('hidden'); document.getElementById('toggle-advanced').textContent='Vis';
+    function submitAnswer(answerText){ const rt=Date.now()-questionStart; State.total+=1; State.times.push(rt); const ok=isCorrect(answerText, currentQ); if(ok) State.correct+=1; else { State.misses.push({q: currentQ.display, correctText: currentQ.correctText, givenText: String(answerText)}); if(!State.practiceMode && !State.tablesMode) State.queue.push(currentQ); } updateProgress(); giveFeedback(ok, currentQ.correctText, currentQ.kind); setTimeout(nextQuestion, 450); }
+
+    function updateProgress(){ el('progressBadge').textContent=`${State.correct} riktige • ${State.total} oppgaver`; const elapsed=Math.max(1,(Date.now()-State.startedAt)/1000); const rpm=Math.round((State.total)/elapsed*60); el('rateBadge').textContent=`${rpm} / min`; }
+
+    function giveFeedback(ok, correctText, kind){ const f=el('feedback'); const pretty=(kind==='alg')? formatDisplay(correctText) : correctText; if(ok){ f.innerHTML='Riktig! ✅'; } else { f.innerHTML=`Feil. Riktig svar: <b>${pretty}</b>`; } const mcq=el('mcq'); if(!mcq.classList.contains('hidden')){ Array.from(mcq.children).forEach(d=>{ const v=d.dataset.value; const isC = v===correctText; d.classList.toggle('correct', isC); d.classList.toggle('wrong', !isC); }); } }
+
+    function endRun(){ if(State.timerId){ clearInterval(State.timerId); State.timerId=null; } show('end'); window.onkeydown=null; const acc=State.total>0?Math.round(100*State.correct/State.total):0; el('badge-accuracy').textContent=`Treffprosent: ${acc}%`; el('badge-count').textContent=`Oppgaver: ${State.total}`; const avg=State.times.length?Math.round(State.times.reduce((a,b)=>a+b)/State.times.length):0; el('badge-avg').textContent=`Snitt-tid: ${avg} ms`; const uniq=[]; const seen=new Set(); for(const m of State.misses){ if(!seen.has(m.q)){ uniq.push(m); seen.add(m.q);} if(uniq.length>=3) break; } if(uniq.length){ el('focus-list').innerHTML='<b>Fokus til neste gang:</b><br>'+uniq.map(m=>`• ${formatDisplay(m.q)} → <b>${formatDisplay(m.correctText)}</b>`).join('<br>'); } else { el('focus-list').textContent='Sterkt gjennomført! Ingen spesifikke fokusområder.'; }
+      const pbKey=`PB::${State.topic}::${State.op}::${State.mode}::${State.duration}`; const prev=parseInt(localStorage.getItem(pbKey)||'0',10); if(!State.practiceMode && !State.tablesMode && State.correct>prev){ localStorage.setItem(pbKey,String(State.correct)); el('pb').classList.remove('hidden'); el('pb').textContent=`Ny personlig rekord: ${State.correct} riktige! (tidl. ${prev||0})`; } else if(!State.practiceMode && !State.tablesMode){ el('pb').classList.remove('hidden'); el('pb').textContent=`Personlig rekord står: ${prev||0} riktige`; } else { el('pb').classList.add('hidden'); }
+      if(!State.practiceMode && !State.tablesMode){ updateProfileStats(State.topic, State.op, State.mode, State.duration, State.total, State.correct); addRunMistakesToStorage(); }
     }
 
-    function findBestPB(){ const all=[]; for(const k of Object.keys(localStorage)){ if(k.startsWith('STATS::') && k!=='STATS::GLOBAL'){ const [_, topic, op, mode, duration] = k.split('::'); try{ const v = JSON.parse(localStorage.getItem(k)); all.push({topic, op, mode, duration:parseInt(duration,10), ...v}); }catch{} } } if(all.length===0) return null; all.sort((a,b)=> b.bestCorrect - a.bestCorrect || b.bestAcc - a.bestAcc); return all[0]; }
-    function pbLabel(best){ const tMap = {mul:'Multiplikasjon', eqn:'Likninger', alg:'Algebra (bokstaver)'}; const oMap = {mulonly:'Ganger', add:'Addisjon', sub:'Subtraksjon', mul:'Multiplikasjon', div:'Divisjon', legend:'Legendarisk'}; return `${best.duration}s ${tMap[best.topic]||''} – ${oMap[best.op]||''}`; }
-
-    function renderAdvanced(){
-      const all=[]; for(const k of Object.keys(localStorage)){ if(k.startsWith('STATS::') && k!=='STATS::GLOBAL'){ const [_, topic, op, mode, duration] = k.split('::'); try{ const v = JSON.parse(localStorage.getItem(k)); all.push({topic, op, mode, duration:parseInt(duration,10), ...v}); }catch{} } }
-      function bestBy(topic, op, duration){ const subset = all.filter(r => r.topic===topic && r.op===op && r.duration===duration); if(subset.length===0) return null; subset.sort((a,b) => b.bestCorrect - a.bestCorrect || b.bestAcc - a.bestAcc); return subset[0]; }
-      function renderDurationList(containerId, topic, op){ const ul = el(containerId); ul.innerHTML=''; [30,60,90].forEach(d => { const b = bestBy(topic, op, d); if(b){ const li = document.createElement('li'); li.textContent = `${d}s – ${b.bestCorrect} riktige • ${b.bestAcc}% (modus: ${modeLabel(b.mode)})`; ul.appendChild(li); } }); }
-      // Multiplikasjon
-      renderDurationList('prof-mul-list','mul','mulonly');
-      // Likninger
-      renderDurationList('prof-eadd','eqn','add'); renderDurationList('prof-esub','eqn','sub'); renderDurationList('prof-emul','eqn','mul'); renderDurationList('prof-ediv','eqn','div'); renderDurationList('prof-eleg','eqn','legend');
-      // Algebra bokstaver
-      renderDurationList('prof-aadd','alg','add'); renderDurationList('prof-asub','alg','sub'); renderDurationList('prof-amul','alg','mul'); renderDurationList('prof-adiv','alg','div'); renderDurationList('prof-aleg','alg','legend');
-    }
-
+    // --- Profile ---
+    function updateProfileStats(topic,op,mode,duration,solved,correct){ const gKey='STATS::GLOBAL'; const g=JSON.parse(localStorage.getItem(gKey)||'{"runsTotal":0,"solvedTotal":0,"correctTotal":0}'); g.runsTotal+=1; g.solvedTotal+=solved; g.correctTotal+=correct; localStorage.setItem(gKey, JSON.stringify(g)); const key=`STATS::${topic}::${op}::${mode}::${duration}`; const prev=JSON.parse(localStorage.getItem(key)||'{"runs":0,"solved":0,"correct":0,"bestCorrect":0,"bestAcc":0}'); prev.runs+=1; prev.solved+=solved; prev.correct+=correct; const acc=solved>0?Math.round(100*correct/solved):0; prev.bestCorrect=Math.max(prev.bestCorrect, correct); prev.bestAcc=Math.max(prev.bestAcc, acc); prev.mode=mode; localStorage.setItem(key, JSON.stringify(prev)); }
+    function renderProfile(){ const g=JSON.parse(localStorage.getItem('STATS::GLOBAL')||'{"runsTotal":0,"solvedTotal":0,"correctTotal":0}'); const gAcc=g.solvedTotal>0?Math.round(100*g.correctTotal/g.solvedTotal):0; el('prof-total-solved').textContent=`Totalt løst: ${g.solvedTotal}`; el('prof-total-acc').textContent=`Total treffprosent: ${gAcc}%`; el('prof-total-runs').textContent=`Økter: ${g.runsTotal}`; const best=findBestPB(); const pbBadge=el('prof-last-pb'); if(best){ const label=pbLabel(best); pbBadge.textContent=`Siste PB: ${label} – ${best.bestCorrect} riktige • ${best.bestAcc}% (modus: ${modeLabel(best.mode)})`; pbBadge.classList.remove('hidden'); } else { pbBadge.classList.add('hidden'); } const m=loadMistakes(); const ul=el('mistakes-list'); ul.innerHTML=''; if(m.length){ m.slice(0,5).forEach(it=>{ const li=document.createElement('li'); li.textContent=`${formatDisplay(it.display)} → ${formatDisplay(it.correctText)}`; ul.appendChild(li); }); } else { const li=document.createElement('li'); li.textContent='Ingen feil registrert (enda).'; ul.appendChild(li); } el('advanced-area').classList.add('hidden'); document.getElementById('toggle-advanced').textContent='Vis'; }
+    function findBestPB(){ const all=[]; for(const k of Object.keys(localStorage)){ if(k.startsWith('STATS::') && k!=='STATS::GLOBAL'){ const [_,topic,op,mode,duration]=k.split('::'); try{ const v=JSON.parse(localStorage.getItem(k)); all.push({topic,op,mode,duration:parseInt(duration,10),...v}); }catch{} } } if(all.length===0) return null; all.sort((a,b)=> b.bestCorrect - a.bestCorrect || b.bestAcc - a.bestAcc); return all[0]; }
+    function pbLabel(best){ const tMap={mul:'Multiplikasjon', eqn:'Likninger', alg:'Algebra (bokstaver)', ord:'Regnerekkefølge', tables:'Gangetabell'}; const oMap={mulonly:'Ganger', add:'Addisjon', sub:'Subtraksjon', mul:'Multiplikasjon', div:'Divisjon', exp:'Eksponent', legend:'Legendarisk', p:'+', pm:'+ −', pmx:'+ − ×', pmxd:'+ − × ÷'}; return `${best.duration}s ${tMap[best.topic]||''} – ${oMap[best.op]||''}`; }
+    function renderAdvanced(){ const all=[]; for(const k of Object.keys(localStorage)){ if(k.startsWith('STATS::') && k!=='STATS::GLOBAL'){ const [_,topic,op,mode,duration]=k.split('::'); try{ const v=JSON.parse(localStorage.getItem(k)); all.push({topic,op,mode,duration:parseInt(duration,10),...v}); }catch{} } } function bestBy(topic,op,duration){ const subset=all.filter(r=>r.topic===topic && r.op===op && r.duration===duration); if(!subset.length) return null; subset.sort((a,b)=> b.bestCorrect - a.bestCorrect || b.bestAcc - a.bestAcc); return subset[0]; } function renderList(id,topic,op){ const ul=el(id); ul.innerHTML=''; [30,60,90].forEach(d=>{ const b=bestBy(topic,op,d); if(b){ const li=document.createElement('li'); li.textContent=`${d}s – ${b.bestCorrect} riktige • ${b.bestAcc}% (modus: ${modeLabel(b.mode)})`; ul.appendChild(li); } }); }
+      renderList('prof-mul-list','mul','mulonly'); renderList('prof-eadd','eqn','add'); renderList('prof-esub','eqn','sub'); renderList('prof-emul','eqn','mul'); renderList('prof-ediv','eqn','div'); renderList('prof-eleg','eqn','legend'); renderList('prof-aadd','alg','add'); renderList('prof-asub','alg','sub'); renderList('prof-amul','alg','mul'); renderList('prof-adiv','alg','div'); renderList('prof-aexp','alg','exp'); renderList('prof-aleg','alg','legend'); renderList('prof-oplus','ord','p'); renderList('prof-opm','ord','pm'); renderList('prof-opmx','ord','pmx'); renderList('prof-opmxd','ord','pmxd'); }
     function modeLabel(m){ return m==='mcq'?'Flervalg':(m==='input'?'Skriv selv':'Mikset'); }
-
-    function renderStartPB(){ const pbLine = el('pb-line'); const best = findBestPB(); if(best){ pbLine.textContent = `Siste PB: ${pbLabel(best)} – ${best.bestCorrect} riktige • ${best.bestAcc}% (modus: ${modeLabel(best.mode)})`; pbLine.classList.remove('hidden'); } else { pbLine.classList.add('hidden'); } }
+    function renderStartPB(){ const pbLine=el('pb-line'); const best=findBestPB(); if(best){ pbLine.textContent=`Siste PB: ${pbLabel(best)} – ${best.bestCorrect} riktige • ${best.bestAcc}% (modus: ${modeLabel(best.mode)})`; pbLine.classList.remove('hidden'); } else { pbLine.classList.add('hidden'); } }
 
     // Init
     show('start');
